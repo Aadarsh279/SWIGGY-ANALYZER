@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swiggy Expense Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Header Area -->
+        <header class="header">
+            <div class="logo-area">
+                <div class="logo-icon">S</div>
+                <h1>Swiggy Analyzer</h1>
+            </div>
+            
+            <div class="controls">
+                <button id="sync-btn" class="primary-btn">
+                    <span class="icon">🔄</span> Sync Orders
+                </button>
+            </div>
+        </header>
+
+        <div class="status-bar" id="status-bar">
+            <p id="status-text">Ready to sync your orders. Make sure you are logged into Swiggy.</p>
+            <div class="progress-container" id="progress-container" style="display: none;">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+        </div>
+
+        <!-- Filters Area -->
+        <div class="filters-bar" id="filters-bar" style="display: none;">
+            <button class="filter-btn active" data-filter="all">All Time</button>
+            <button class="filter-btn" data-filter="year">Last 1 Year</button>
+            <button class="filter-btn" data-filter="3months">Last 3 Months</button>
+            <button class="filter-btn" data-filter="30days">Last 30 Days</button>
+        </div>
+
+        <!-- Main Dashboard Content -->
+        <main class="dashboard-content">
+            
+            <!-- Summary Metrics -->
+            <section class="metrics-grid">
+                <div class="metric-card glass-panel highlight">
+                    <div class="metric-icon">💰</div>
+                    <div class="metric-info">
+                        <h3>Total Spent</h3>
+                        <p class="value" id="total-spent">₹0</p>
+                    </div>
+                </div>
+                <div class="metric-card glass-panel">
+                    <div class="metric-icon">🛍️</div>
+                    <div class="metric-info">
+                        <h3>Total Orders</h3>
+                        <p class="value" id="total-orders">0</p>
+                    </div>
+                </div>
+                <div class="metric-card glass-panel">
+                    <div class="metric-icon">📈</div>
+                    <div class="metric-info">
+                        <h3>Avg. Order Value</h3>
+                        <p class="value" id="avg-order">₹0</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Area -->
+            <section class="charts-area">
+                <div class="chart-container glass-panel full-width">
+                    <div class="chart-header">
+                        <h2>Monthly Spending</h2>
+                    </div>
+                    <div class="canvas-wrapper">
+                        <canvas id="monthlyChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-container glass-panel">
+                    <div class="chart-header">
+                        <h2>Order Status</h2>
+                    </div>
+                    <div class="canvas-wrapper">
+                        <canvas id="statusChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-container glass-panel">
+                    <div class="chart-header">
+                        <h2>Time of Day</h2>
+                    </div>
+                    <div class="canvas-wrapper">
+                        <canvas id="timeChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Top Restaurants & Data -->
+            <section class="data-lists">
+                <div class="list-container glass-panel full-width">
+                    <div class="list-header">
+                        <h2>🏆 Top 10 Restaurants</h2>
+                    </div>
+                    <div class="table-wrapper">
+                        <table id="top-restaurants-table">
+                            <thead>
+                                <tr>
+                                    <th class="col-rank">Rank</th>
+                                    <th class="col-name">Restaurant</th>
+                                    <th class="col-orders">Orders</th>
+                                    <th class="col-spent">Total Spent</th>
+                                </tr>
+                            </thead>
+                            <tbody id="top-restaurants-body">
+                                <tr>
+                                    <td colspan="4" class="empty-state">No data available. Please sync.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            
+        </main>
+    </div>
+
+    <script src="chart.umd.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Swiggy Food Expense Calculator",
+  "version": "1.0.0",
+  "description": "Calculate and visualize your total lifetime spending on Swiggy.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.swiggy.com/*"
+  ],
+  "action": {
+    "default_title": "Open Dashboard"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}
